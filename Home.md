@@ -1,1 +1,1 @@
-Welcome to the notes-on-distributed-computing wiki!
+วิกิเว็บเพจนี้บรรจุข้อมูลเกี่ยวกับ notes-on-distributed-computing ที่เขียนขึ้นเพื่อการศึกษาเทคโนโลยีเกี่ยวระบบประมวลผลแบบกระจาย
