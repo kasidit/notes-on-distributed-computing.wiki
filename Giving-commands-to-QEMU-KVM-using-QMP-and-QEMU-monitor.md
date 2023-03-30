@@ -8,9 +8,9 @@
 </ul>
 ปกติแล้ว เวลาที่ผู้อ่านต้องการออกคำสั่ง QEMU monitor ผูอ่านจะต้องใช้ VNC console และกด Ctrl Alt 2 เพื่อเปลี่ยนหน้าจอเข้าสู่ QEMU monitor console แต่ในกรณีที่ผู้อ่านอยากเปลี่ยนการออกคำสั่งมาเป็นแบบที่สั่งจากเครื่อง host คอมพิวเตอร์หรือเครื่องคอมพิวเตอร์อื่นผ่านระบบเครือข่ายมายัง QEMU-KVM ผู้อ่านสามารถกำหนดให้ QEMU-KVM ยกเลิกการรับคำสั่งจาก QEMU monitor console แล้วเปลี่ยนมารอรับคำสั่งจากไคลเอ็นท์ซอฟต์แวร์ที่ จะส่งมาให้ผ่าน UNIX Domain Socket หรือ TCP protocol ได้ ดังที่จะกล่าวถึงต่อไปนี้
 
-## 1. การส่งคำสั่งทางไกลผ่าน UNIX Domain Socket
+##  1. UNIX Domain Socket
 
-ในกรณีที่ผู่อ่านต้องการออกคำสั่งจาก<b>เครื่องโฮส</b> ไปยัง QRMU-KVM  ผู้อ่านสามารถกำหนดให้ไฮเปอร์ไวเซอร์ QEMU-KVM รอรับคำสั่ง QEMU monitor (HMP) ทาง UNIX Domain Socket ซึ่งเป็นไฟล์ที่เป็นตัวแทนการสื่อสารระหว่างโปรเซส Client และ Server ที่อยู่บนเครื่อง host เดียวกัน 
+ในกรณีที่ผู่อ่านต้องการออกคำสั่งจาก<b>เครื่องโฮส ไปยัง QRMU-KVM เท่านั้น</b> ผู้อ่านสามารถกำหนดให้ไฮเปอร์ไวเซอร์ QEMU-KVM รอรับคำสั่ง QEMU monitor (HMP) ทาง UNIX Domain Socket ซึ่งเป็นไฟล์ที่เป็นตัวแทนการสื่อสารระหว่างโปรเซส Client และ Server ที่อยู่ภายในเครื่อง host เดียวกัน 
 <p>
 ผู้อ่านต้องใส่ option "- monitor" ต่อไปนี้ในคำสั่งเรียก QEMU-KVM 
 <pre>
@@ -48,7 +48,7 @@ QEMU 2.5.0 monitor - type 'help' for more information
 ในกรณีที่ผู้อ่านต้องการออกคำสั่ง QMP ผู้อ่านสามารถรอรับคำสั่งทาง UNIX Domain Socket และใช้ Socat utility เช่นเดียวกัน (เนื่องจากรูปแบบคำสั่งแบบ QMP นั้นต่างจาก HMP มาก ผู้เขียนจะไม่อธิบายในรายละเอียด แต่ผู้อ่านสามารถหาข้อมูลเพิ่มเติมเกี่ยวกับรูปแบบคำสั่ง QMP ได้ที่ https://wiki.qemu.org/Documentation/QMP) เมื่อรัน QEMU-KVM ผู้อ่านต้องกำหนด option ดังนี้ 
 <p>
 <pre>
-sudo qemu-system-x86_64 ... \
+$ sudo qemu-system-x86_64 ... \
 ... \
    -qmp unix:/tmp/vm1qmp.sock,server,nowait \
 ...    
@@ -73,3 +73,50 @@ $ echo '{ "execute": "qmp_capabilities" }{ "execute": "cont" }'  | sudo socat - 
 {"return": {}}
 $
 </pre>
+
+## 2. TCP Protocol
+
+ในกรณีที่ผู้อ่านต้องการให้ QEMU-KVM รอรับคำสั่ง HMP หรือ QMP protocol ผ่าน TCP connection ซึ่งจะทำให้ผู้อ่านสามารถออกคำสั่งจาก <b>Client ไปยัง Server ผ่านระบบเครือข่ายได้</b> ผู้อ่านสามารถกำหนดค่า command line option ของ QEMU-KVM ดังนี้
+<ul>
+<li>รับการเชื่อมต่อไคลเอ็นท์โปรเซสที่รันอยู่บนเครื่อง host เดียวกันกับ QEMU-KVM เท่านั้น โดยที่ QEMU-KVM จะ listen รอรับ connection ของ HMP QRMU Monitor ที่พอร์ต 4441 และ listen รอรับ connection request สำหรับการออกคำสั่ง QMP ที่พอร์ต 4442
+<p>
+<pre>
+sudo qemu-system-x86_64 ... \
+... \
+   -monitor tcp:localhost:4441,server,nowait \
+   -qmp tcp:localhost:4442,server,nowait \
+...    
+</pre>
+คำสั่งที่ฝั่งไคลเอ็นท์จะใช้ออกคำสั่ง QEMU Monitor ก็คือ 
+<p>
+<pre>
+$ $ nc localhost 4441
+QEMU 2.5.0 monitor - type 'help' for more information
+(qemu) 
+
+(qemu) stop
+stop
+(qemu) ^C
+</pre>
+ผู้อ่านสามารถใช้ Ctrl C เพื่อออกจาก Monitor
+<li>รับการเชื่อมต่อจากไคลเอ็นที่จะติอต่อผ่านระบบเครือข่ายมาทาง IP 192.168.0.44 ของเครื่อง host 
+<p>
+<pre>
+sudo qemu-system-x86_64 ... \
+... \
+   -monitor tcp:192.168.0.44:4441,server,nowait \
+   -qmp tcp:192.168.0.44:4442,server,nowait \
+...    
+</pre>
+ผู้ใช้สามารถใช้ nc เหมือนกรณีก่อนหน้า แต่เปลี่ยน localhost ให้เป็น 192.168.0.44 
+<li>รับการเชื่อมต่อจากไคลเอ็นที่จะติอต่อผ่านระบบเครือข่ายมายัง IP อะไรก็ได้ของเครื่อง host 
+<p>
+<pre>
+sudo qemu-system-x86_64 ... \
+... \
+   -monitor tcp:0.0.0.0:4441,server,nowait \
+   -qmp tcp:0.0.0.0:4442,server,nowait \
+...    
+</pre>
+ผู้ใช้สามารถใช้ nc เหมือนกรณีก่อนหน้า แต่เปลี่ยน localhost ให้เป็น IP ใด IP หนึ่งของเครื่อง host
+</ul>
