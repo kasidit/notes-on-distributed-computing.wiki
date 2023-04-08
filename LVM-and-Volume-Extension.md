@@ -38,6 +38,8 @@ LVM ช่วยให้การบริหารจัดการหน่�
 
 ในบทความนี้ เราจะศึกษาระบบ LVM ที่ Ubuntu ใช้จัดการพื้นที่ใน "/" (Root) File System บน /dev/sda3 และเราจะสมมุติว่า ระบบ Ubuntu ที่ติดตั้งเป็นแบบภาพที่ 4
 
+## 3. การเพิ่มขนาด Logical Volume ของ Root Directory Partition ของ Ubuntu
+
 
 
 ## อ้างอิง
