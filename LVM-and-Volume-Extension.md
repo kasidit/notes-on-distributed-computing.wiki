@@ -36,7 +36,7 @@ LVM ช่วยให้การบริหารจัดการหน่�
 <p>
 ในกรณีที่ผู้อ่านติดตั้ง Ubuntu และเลือกใช้ Legacy BIOS ที่มี Grub Boot loader สำหรับจัดการ Boot OS ทุกอันที่ได้รับการติดตั้งใน Disk ระบบ Ubuntu จะสร้าง Disk Partition และติดตั้ง File System สำหรับแต่ละ Partition ดังภาพที่ 4 ซึ่งจะเหมือนกับในภาพที่ 3 ทุกอย่าง ยกเว้น Partition /dev/sda1 ที่ Ubuntu จะติดตั้งโปรแกรม Grub และ Bios ลงไปใน Partition นั้นแทนที่จะสร้าง File System
 
-ในบทความนี้ เราจะศึกษาระบบ LVM ที่ Ubuntu ใช้จัดการพื้นที่ใน "/" (Root) File System บน /dev/sda3  
+ในบทความนี้ เราจะศึกษาระบบ LVM ที่ Ubuntu ใช้จัดการพื้นที่ใน "/" (Root) File System บน /dev/sda3 และเราจะสมมุติว่า ระบบ Ubuntu ที่ติดตั้งเป็นแบบภาพที่ 4
 
 
 
