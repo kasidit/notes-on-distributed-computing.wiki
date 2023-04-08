@@ -21,20 +21,23 @@ LVM ช่วยให้การบริหารจัดการหน่�
 
 ## 2. ลักษณะของ Default LVM ของ Ubuntu
 
-<img width="400" alt="Screen Shot 2566-04-08 at 23 00 54" src="https://user-images.githubusercontent.com/3139846/230731086-9667d30e-e306-4fd2-a28a-072de25e05f1.png"><br>
+<img width="350" alt="Screen Shot 2566-04-08 at 23 00 54" src="https://user-images.githubusercontent.com/3139846/230731086-9667d30e-e306-4fd2-a28a-072de25e05f1.png"><br>
 ภาพที่ 2 <br>
 <p>
 เมื่อผู้อ่านติดตั้ง Ubuntu 20.04 โดยใช้ Default Disk Partition Scheme ในขั้นตอนการติดตั้งดังภาพที่ 2 ซึ่งมีกากบาทในช่อง "[X] Set up this disk as an LVM group" ระบบ Ubuntu จะได้รับการติดตั้งพร้อมกับการสร้าง LVM ดังภาพที่ 3 หรือ ภาพที่ 4 ขึ้นอยู่กับรายละเอียดของการติดตั้ง 
 
-<img width="650" alt="Screen Shot 2566-04-08 at 22 01 54" src="https://user-images.githubusercontent.com/3139846/230728324-e1d73b1f-e328-4d16-85a7-3a6dab0a2064.png"><br>
+<img width="500" alt="Screen Shot 2566-04-08 at 22 01 54" src="https://user-images.githubusercontent.com/3139846/230728324-e1d73b1f-e328-4d16-85a7-3a6dab0a2064.png"><br>
 ภาพที่ 3 <br>
 <p>
 ภาพที่ 2 แสดงภาพของการติดตั้งแบบที่กำหนดให้ UEFI จัดการ Boot OS (อ้างอืง [2]) ในกรณีนี้ Ubuntu จะสร้าง Disk Partition สาม Partitions บน Disk /dev/sda คือ /dev/sda1 /dev/sda2 และ /dev/sda3 โดยที่ Ubuntu สร้าง File System แบบ vfat บน Parttion /dev/sda1 และติดตั้ง UEFI โปรแกรมบนนั้นเพื่อจัดการ Boot Ubuntu และ OS อื่นที่ติดตั้งบน Disk นอกจากนั้น Ubuntu จะสร้าง ext4 File system ขึ้นบน Partition /dev/sda2 เพื่อเก็บโปรแกรมและข้อมูลสำหรับโหลด OS kernel ในไดเรกทอรี่ /boot และใน Partition /dev/sda3 Ubuntu จะใช้ LVM เพื่อจัดการเก็บข้อมูลของ Root Directory "/"
 
-<img width="650" alt="Screen Shot 2566-04-08 at 22 02 48" src="https://user-images.githubusercontent.com/3139846/230728365-6ee0a588-3a00-49fb-ac44-cb5b73a4c499.png"><br>
+<img width="500" alt="Screen Shot 2566-04-08 at 22 02 48" src="https://user-images.githubusercontent.com/3139846/230728365-6ee0a588-3a00-49fb-ac44-cb5b73a4c499.png"><br>
 ภาพที่ 4 <br>
 <p>
-ในกรณีที่ผู้อ่านติดตั้ง Ubuntu และเลือกใช้ Legacy BIOS ที่มี Grub Boot loader สำหรับจัดการ Boot OS ทุกอันที่ได้รับการติดตั้งใน Disk Ubuntu จะสร้าง Disk Partition และติดตั้ง File System สำหรับแต่ละ Partition ดังภาพที่ 4  
+ในกรณีที่ผู้อ่านติดตั้ง Ubuntu และเลือกใช้ Legacy BIOS ที่มี Grub Boot loader สำหรับจัดการ Boot OS ทุกอันที่ได้รับการติดตั้งใน Disk ระบบ Ubuntu จะสร้าง Disk Partition และติดตั้ง File System สำหรับแต่ละ Partition ดังภาพที่ 4 ซึ่งจะเหมือนกับในภาพที่ 3 ทุกอย่าง ยกเว้น Partition /dev/sda1 ที่ Ubuntu จะติดตั้งโปรแกรม Grub และ Bios ลงไปใน Partition นั้นแทนที่จะสร้าง File System
+
+ในบทความนี้ เราจะศึกษาระบบ LVM ที่ Ubuntu ใช้จัดการพื้นที่ใน "/" (Root) File System บน /dev/sda3  
+
 
 
 ## อ้างอิง
