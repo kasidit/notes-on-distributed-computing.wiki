@@ -21,9 +21,18 @@ LVM ช่วยให้การบริหารจัดการหน่�
 
 ## 2. ลักษณะของ Default LVM ของ Ubuntu
 
-เมื่อผู้อ่านติดตั้ง Ubuntu 20.04 โดยใช้ Default Disk Partition Scheme ระบบ Ubuntu จะได้รับการติดตั้งพร้อมกับการสร้าง LVM ดังภาพที่ 2 หรือ 3 ภาพที่ 2 แสดงภาพของการติดตั้งแบบที่กำหนดให้ UEFI จัดการ Boot OS  
+เมื่อผู้อ่านติดตั้ง Ubuntu 20.04 โดยใช้ Default Disk Partition Scheme ระบบ Ubuntu จะได้รับการติดตั้งพร้อมกับการสร้าง LVM ดังภาพที่ 2 หรือ 3 ภาพที่ 2 แสดงภาพของการติดตั้งแบบที่กำหนดให้ UEFI จัดการ Boot OS (อ้างอืง [2]) ในขณะที่ภาพที่ 3 แสดงการติดตั้งแบบที่กำหนดให้ใช้ Legacy BIOS ที่มี Grub Boot loader จัดการ Boot OS [2]
+
+<img width="650" alt="Screen Shot 2566-04-08 at 22 01 54" src="https://user-images.githubusercontent.com/3139846/230728324-e1d73b1f-e328-4d16-85a7-3a6dab0a2064.png"><br>
+ภาพที่ 2 <br>
+<p>
+
+
+<img width="650" alt="Screen Shot 2566-04-08 at 22 02 48" src="https://user-images.githubusercontent.com/3139846/230728365-6ee0a588-3a00-49fb-ac44-cb5b73a4c499.png"><br>
+ภาพที่ 3 <br>
 
 
 ## อ้างอิง
 
 [1] https://linuxconfig.org/linux-lvm-logical-volume-manager
+[2] https://help.ubuntu.com/community/DiskSpace
