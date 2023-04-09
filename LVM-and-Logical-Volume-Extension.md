@@ -154,17 +154,25 @@ LVM ช่วยให้การบริหารจัดการหน่�
 <img width="694" alt="Screen Shot 2566-04-09 at 16 42 41" src="https://user-images.githubusercontent.com/3139846/230765861-16fd41fc-33c6-40a7-b5b4-67b0db850166.png"><br>
 ภาพที่ 21 <br>
 <p>
-หลังจากนั้น เมื่อใช้คำสั่ง <b>$ pvdisplay </b> 
-ภาพที่ 20 <br>
+หลังจากนั้น เมื่อใช้คำสั่ง <b>$ sudo  pvdisplay </b> จะพบว่าขนาดของ PV ubuntu-vg เปลี่ยนไปเป็น 68.25G และเมื่อใช้คำสั่ง <b>$ sudo vgdisplay </b> จะเห็นว่าขนาดของ VG size คือ 68.25GiB แต่ พื้นที่ที่ถูกใช้งาน Alloc PE คือ 8.25GiB และมีพื้นที่ว่าง Free PE 60GiB ดังภาพ 22 
+<p>
+<img width="582" alt="Screen Shot 2566-04-09 at 22 00 39" src="https://user-images.githubusercontent.com/3139846/230780319-69c884f3-2dd7-4541-a57d-f511ccba2a20.png"><br>
+ภาพที่ 22 <br>
+
+### 3.3. ขยายขนาด LV ด้วยคำสั่ง lvextend
+
+ถ้าผู้อ่านใช้คำสั่ง <b>$ sudo lvdisplay </b> จะได้ผลดังภาพ 23 ที่แสดงว่าพื้นที่ของ LV ยังคงเป็น 8.25GiB 
+<p>
+<img width="598" alt="Screen Shot 2566-04-09 at 22 16 22" src="https://user-images.githubusercontent.com/3139846/230781149-3c62cb95-9886-472f-bd5e-698b529883b5.png"><br>
+ภาพที่ 23 <br>
+<p>
+ผู้อ่านต้องใช้คำสั่ง <b>$ sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv </b> เพื่อขยายพื้นที่ของ LV ให้ครอบคลุม 100% ของพื่นที่ว่างใน VG ดังภาพที่ 24
+<p>
+<img width="600" alt="Screen Shot 2566-04-09 at 22 25 16" src="https://user-images.githubusercontent.com/3139846/230781624-99e0e295-62bc-459e-a018-a7af1720a32d.png"><br>
+ภาพที่ 24 <br>
 <p>
 
-ภาพที่ 20 <br>
-<p>
-
-ภาพที่ 20 <br>
-<p>
-
-ภาพที่ 20 <br>
+ภาพที่ 25 <br>
 <p>
 
 ภาพที่ 20 <br>
