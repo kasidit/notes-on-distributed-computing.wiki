@@ -86,20 +86,26 @@ LVM ช่วยให้การบริหารจัดการหน่�
 ภาพที่ 10 <br>
 <br>
 <p>
-เมื่อออกคำสั่ง <b>$ sudo cfdisk</b> โปรแกรม cfdisk จะแสดงหน้าจอดังภาพที่ 11 
+เมื่อออกคำสั่ง <b>$ sudo cfdisk</b> โปรแกรม cfdisk จะแสดงหน้าจอดังภาพที่ 11 ซึ่งจะแสดงรายการ partition ทั้งหมด และพื้นที่ว่าง (Free Space) ขนาด 60G สีเขียว
 <p>
 <img width="632" alt="Screen Shot 2566-04-08 at 09 30 02" src="https://user-images.githubusercontent.com/3139846/230753584-fcb1e0b5-5946-4013-bed6-912ce59d3990.png"><br>
 ภาพที่ 11 <br>
 <br>
 <p>
+ให้เลื่อน cursor มาที่บรรทัดแสดงข้อมูลของ /dev/sda3 ที่ต้องการจะขยายพื้นที่ และกด "Enter" ดังภาพที่ 12
+<p>
 <img width="609" alt="Screen Shot 2566-04-08 at 09 40 26" src="https://user-images.githubusercontent.com/3139846/230753611-bd0a1ed5-84ab-4454-b35b-37dacb21125e.png"><br>
 ภาพที่ 12 <br>
 <br>
+<p>
+ในภาพที่ 13 cfdisk จะขึ้น Prompt "New size:" และรอให้ผู้อ่านป้อนค่าขนาดใหม่ของ partition /dev/sda3 โปรแกรม cfdisk จะแสดงค่า default ของ New size ขนาดของ /dev/sda3 เดิมบวกกับ ขนาดพื้นที่ว่างที่มันพบ ซึ่งก็คือ 68.3GB ให้ผู้อ่านกด "Enter"
 <p>
 <img width="609" alt="Screen Shot 2566-04-08 at 09 41 06" src="https://user-images.githubusercontent.com/3139846/230753680-2b6d9aa5-798b-48fc-ba06-5d50a7c5c6ad.png">
 
 ภาพที่ 13 <br>
 <br>
+<p>
+
 <p>
 <img width="606" alt="Screen Shot 2566-04-08 at 09 41 48" src="https://user-images.githubusercontent.com/3139846/230753688-01a3a6dd-d0b3-47bf-a0de-12232ca51628.png">
 
