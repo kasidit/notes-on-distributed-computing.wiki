@@ -86,7 +86,7 @@ LVM ช่วยให้การบริหารจัดการหน่�
 ภาพที่ 10 <br>
 <br>
 <p>
-เมื่อออกคำสั่ง <b>$ sudo cfdisk</b> โปรแกรม cfdisk จะแสดงหน้าจอดังภาพที่ 11 ซึ่งจะแสดงรายการ partition ทั้งหมด และพื้นที่ว่าง (Free Space) ขนาด 60G สีเขียว
+เมื่อออกคำสั่ง <b>$ sudo cfdisk</b> โปรแกรม cfdisk จะแสดงหน้าจอดังภาพที่ 11 ซึ่งจะแสดงรายการ partition ทั้งหมด และพื้นที่ว่าง (Free Space) ขนาด 60G สีเขียว ดังภาพ 11
 <p>
 <img width="632" alt="Screen Shot 2566-04-08 at 09 30 02" src="https://user-images.githubusercontent.com/3139846/230753584-fcb1e0b5-5946-4013-bed6-912ce59d3990.png"><br>
 ภาพที่ 11 <br>
@@ -105,17 +105,21 @@ LVM ช่วยให้การบริหารจัดการหน่�
 ภาพที่ 13 <br>
 <br>
 <p>
-
+หลังจากนั้น โปรแกรม cfdisk จะแสดงหน้าจอดังภาพ 14 ให้ผู้อ่านเลื่อน cursor ไปยังช่อง <b>[ resize ]</b> และกด "Enter" ดังภาพ 14
 <p>
 <img width="606" alt="Screen Shot 2566-04-08 at 09 41 48" src="https://user-images.githubusercontent.com/3139846/230753688-01a3a6dd-d0b3-47bf-a0de-12232ca51628.png">
 
 ภาพที่ 14 <br>
 <br>
 <p>
+ผู้อ่านจะต้อง บันทึก การเปลี่ยนแปลง Disk Partition ลงบนหน่วยเก็บข้อมูล /dev/sda โดยเลือก <b>[ write ]</b> และกด "Enter" ดังภาพ 15
+<p>
 <img width="605" alt="Screen Shot 2566-04-08 at 09 42 12" src="https://user-images.githubusercontent.com/3139846/230753693-c74d1efa-aa5c-45d3-b32f-63aa2e2a8c96.png">
 
 ภาพที่ 15 <br>
 <br>
+<p>
+ในภาพ 16 โปรแกรม cfdisk จะถามยืนยันความต้องการให้ตอบ "yes" ซึ่งเมื่อ write ข้อมูล partition ใหม่ลง disk เสร็จแล้ว โปรแกรมจะแสดงภาพดังภาพ 17 และให้เลือก "[ Quit ]" เพื่อออกจากโปรแกรมในภาพ 18
 <p>
 <img width="606" alt="Screen Shot 2566-04-08 at 09 42 45" src="https://user-images.githubusercontent.com/3139846/230753697-1df5cf51-fe97-4219-8987-470928686fea.png">
 
@@ -131,6 +135,8 @@ LVM ช่วยให้การบริหารจัดการหน่�
 
 ภาพที่ 18 <br>
 <br>
+<p>
+
 <p>
 
 ภาพที่ 19 <br>
