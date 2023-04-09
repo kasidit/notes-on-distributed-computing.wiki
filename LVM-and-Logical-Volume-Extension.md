@@ -137,11 +137,11 @@ LVM ช่วยให้การบริหารจัดการหน่�
 <br>
 <p>
 
-## 3.2 เพิ่มขนาดของ Physical Volume ของ LVM 
+## 3.2 เพิ่มขนาดของ Physical Volume และ Volume Group ของ LVM 
 <p>
-หลังจากเพิ่มขนาด Disk Partition แล้ว เราต้องเพิ่มขนาดของ PV ของ LVM ตามก่อนที่จะเพิ่มขนาดของ LV อันดับถัดไป การเิ่มขนาดของ PV ดังกล่าวจะทำให้เกิดการเปลี่ยนแปลงโครงสร้างภายในของ LVM สำหรับเข้าถึง /dev/sda3 ดังภาพที่ 19
+หลังจากเพิ่มขนาด Disk Partition แล้ว เราต้องเพิ่มขนาดของ PV และ VG ของ LVM ตามก่อนที่จะเพิ่มขนาดของ LV เป็นอันดับถัดไป การเพิ่มขนาดของ PV /dev/sda3 จะส่งผลให้ VG ที่ใช้มันอยู่เปลี่ยนขนาดตามไปด้วย ดังภาพที่ 19
 <p>
-<img width="600" alt="Screen Shot 2566-04-09 at 16 27 18" src="https://user-images.githubusercontent.com/3139846/230765297-9b939bb4-71fc-46bd-b554-18787582ea05.png"><br>
+<img width="600" alt="Screen Shot 2566-04-09 at 16 48 13" src="https://user-images.githubusercontent.com/3139846/230766047-8761ae66-d514-482b-8876-41b11f47ffcb.png"><br>
 ภาพที่ 19 <br>
 <p>
 หลังจากที่ผู้อ่านเพิ่มขนาด partition แล้ว เมื่อผู้อ่านใช้คำสั่ง <b>$ lsblk -a </b> หน้าจอจะแสดงผลดังภาพ 20 ซึ่งขอให้สังเกตุว่า ถึงแท้ว่า /dev/sda3 จะมีขนาดเพิ่มขึ้นเป็น 68.3G ขนาดของ LVM partition "ubuntu--vg-ubuntu--lv" ก็ยังคงเป็น 8.3G อยู่
@@ -149,11 +149,12 @@ LVM ช่วยให้การบริหารจัดการหน่�
 <img width="600" alt="Screen Shot 2566-04-09 at 16 34 56" src="https://user-images.githubusercontent.com/3139846/230765578-66e74d45-3750-45ce-a19f-2040af4710f6.png"><br>
 ภาพที่ 20 <br>
 <p>
-
-
-ภาพที่ 20 <br>
+ผู้อ่านต้องใช้คำสั่ง <b>$ sudo pvresize /dev/sda3 </b>เพื่อเปลี่ยนขนาดของ PV /dev/sda3 ดังภาพที่ 21
 <p>
-
+<img width="694" alt="Screen Shot 2566-04-09 at 16 42 41" src="https://user-images.githubusercontent.com/3139846/230765861-16fd41fc-33c6-40a7-b5b4-67b0db850166.png"><br>
+ภาพที่ 21 <br>
+<p>
+หลังจากนั้น เมื่อใช้คำสั่ง <b>$ pvdisplay </b> 
 ภาพที่ 20 <br>
 <p>
 
