@@ -40,9 +40,21 @@ LVM ช่วยให้การบริหารจัดการหน่�
 
 ### 2.2. Disk Setup แบบไม่ใช้ LVM
 
+<img width="350" alt="Screen Shot 2566-04-09 at 09 23 20" src="https://user-images.githubusercontent.com/3139846/230750909-9aef81ad-c368-4d76-b2f2-03a79ad3ef46.png">
+<br>
+ภาพที่ 5 <br>
+<p>
+ในกรณีที่ผู้อ่านเลือกที่จะไม่ใช้ LVM โดย uncheck ช่อง "[_] Set up this disk as an LVM group" ระบบ Ubuntu จะแบ่ง Disk Partition และติดตั้งข้อมูลบน Disk ดังภาพที่ 6
+
+<img width="350" alt="Screen Shot 2566-04-09 at 10 00 40" src="https://user-images.githubusercontent.com/3139846/230751872-9560063c-b5f7-4a78-b525-5364a2e3f344.png">
+<br>
+ภาพที่ 6 <br>
+<p>
+ในภาพ Ubuntu จะแบ่ง Disk /dev/sda ออกเป็น 2 Partitions คืิอ /dev/sda1 และ /dev/sda2 ซึ่งมันจะติดตั้ง Grub บน /dev/sda1 เพื่อจัดการ Boot OS และติดตั้ง File System แบบ ext4 สำหรับเก็บข้อมูล Root Directory ของ Ubuntu การติดตั้งในรูปแบบนี้จะไม่มีการใช้ LVM แต่อย่างใด
+
 ## 3. การเพิ่มขนาด Logical Volume ของ Root Directory Partition ของ Ubuntu
 
-ในบทความนี้ เราจะศึกษา ระบบ Ubuntu ที่ถูกติดตั้งแบบ Default LVM แบบใช้ Legacy BIOS และ Grub ในภาพที่ 4 
+ในบทความนี้ เราจะศึกษา ระบบ Ubuntu ที่ถูกติดตั้งแบบ Default LVM แบบใช้ Legacy BIOS และ Grub ในภาพที่ 4 (ในหัวข้อ 2.1)
 
 ในตอนนี้ เราจะขยายขนาดของ LVM ใน "/" (Root) File System จากที่ใช้พื้นที่เพียง 8.25GB ให้ใช้งานพื้นที่ทั้งหมดของ /dev/sda3 
 
