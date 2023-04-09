@@ -171,12 +171,41 @@ LVM ช่วยให้การบริหารจัดการหน่�
 <img width="600" alt="Screen Shot 2566-04-09 at 22 25 16" src="https://user-images.githubusercontent.com/3139846/230781624-99e0e295-62bc-459e-a018-a7af1720a32d.png"><br>
 ภาพที่ 24 <br>
 <p>
-
+ผลของคำสั่งนี้ทำให้โครงสร้างของ LVM เปลี่ยนไปเป็นดังภาพที่ 25
+<img width="600" alt="Screen Shot 2566-04-09 at 22 31 54" src="https://user-images.githubusercontent.com/3139846/230782006-5dee0371-7860-45b2-b688-29730176a406.png"><br>
 ภาพที่ 25 <br>
 <p>
-
-ภาพที่ 20 <br>
+และเมื่อใช้คำสั่ง <b>$ sudo lvdisplay </b> จะเห็นว่าขนาดของ LV "ubuntu-lv" เปลี่ยนไปเป็น LV size 68.25GiB ดังภาพที่ 26
 <p>
+<img width="599" alt="Screen Shot 2566-04-09 at 22 36 26" src="https://user-images.githubusercontent.com/3139846/230782195-9292d93f-eb51-44a0-8787-c651bee544f0.png"><br>
+ภาพที่ 26 <br>
+
+### 3.4. ขยายขนาดของ File System ด้วยคำสั่ง resize2fs
+
+ถึงแม้ว่าขนาดของ LV จะเปลี่ยนไป แต่ถ้าผู้อ่านใช้คำสั่ง <b>$ df -h </b> เพื่อดูสถานะ free disk space ของ File System ที่ถูกติดตั้งบนทุก Block Device ดังภาพที่ 27 ผู้อ่านจะเห็นว่าขนาดของ /dev/mapper/ubuntu--vg-ubuntu--lv ยังเหมือนเดิมคือ 8.1G 
+<p>
+<img width="600" alt="Screen Shot 2566-04-09 at 22 47 25" src="https://user-images.githubusercontent.com/3139846/230782740-e3489d4c-18a1-49d9-8cf1-8c59bd563edc.png"><br>
+ภาพที่ 27 <br>
+<p>
+
+ในอันดับถัดไป ผู้อ่านต้องขยายขนาดของ ext4 File System ที่ติดตั้งบน ubuntu-lv ให้เพิ่มขึ้นตามขนาดของ LV ด้วยคำสั่ง <b>$ sudo resize2fs /dev/mapper/ubuntu--vg-ubuntu--lv </b> ดังภาพที่ 28
+<p>
+<img width="600" alt="Screen Shot 2566-04-09 at 22 49 36" src="https://user-images.githubusercontent.com/3139846/230782856-49aa5a79-9426-404f-b0a5-9bc538006718.png"><br>
+ภาพที่ 28 <br>
+<p>
+ซึ่งจะส่งผลให้โครงสร้างของ LVM เปลี่ยนไปเป็นดังภาพที่ 29 
+<p>
+<img width="600" alt="Screen Shot 2566-04-09 at 22 51 23" src="https://user-images.githubusercontent.com/3139846/230782939-6b9b9176-b269-4808-bdec-9370e246739d.png"><br>
+ภาพที่ 29 <br>
+<p>
+ผู้อ่านสามารถตรวจสอบขนาดของ File System /dev/mapper/ubuntu--vg-ubuntu--lv ใหม่ด้วยคำสั่ง <b>$ df -h </b> ดังภาพที่ 30 ซึ่งจะเห็นว่าขนาดของมันเปลี่ยนไปเป็น 68G ตามที่ต้องการ
+<p>
+<img width="688" alt="Screen Shot 2566-04-09 at 22 53 37" src="https://user-images.githubusercontent.com/3139846/230783039-fe7a564a-9ab8-45b3-b4da-340bb38e9988.png"><br>
+ภาพที่ 30 <br>
+
+### 3.5. สรุป
+
+บทความนี้มีวัตถุประสงค์ที่จะสร้างความเข้าใจเกี่ยวกับ LVM เบื้องต้น และแก้ปัญหาในกรณีที่ผู้อ่านติดตั้ง Ubuntu server แบบใช้ LVM และต้องการขยายพื้นที่การใช้งาน อย่างไรก็ตาม ประโยชน์ของ LVM นั้นมีอีกหลายประการ เช่น การสร้างและจัดการ LV และ VG เพื่อรองรับการใช้งานของผู้ใช้หลายคนที่ใช้งานเครื่อง Ubuntu server ร่วมกัน และการทำ Volume Snapshot เป็นต้น ซึ่งผู้อ่านสามารถศึกษาเพิ่มเติ่มต่อไป
 
 ## อ้างอิง
 
