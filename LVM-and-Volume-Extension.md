@@ -19,12 +19,14 @@ LVM ช่วยให้การบริหารจัดการหน่�
 
 ในการใช้งาน VG เราต้องแบ่งมันเป็นส่วนย่อย เรียกว่า Logical Volume (LV) (เหมือนกับที่เราต้องสร้าง Partition ให้ฮาร์ดดิสค์ ก่อนที่จะใช้งานมัน)​ ในภาพที่ 1 เราสร้าง LV สอง LV ชื่อ /dev/my-vg/os-lv1 และ /dev/my-vg/data-lv2 บน VG /dev/my-vg หลังจากนั้น ผู้ใช้สามารถ สร้าง File System บนแต่ละ LV ได้ ในภาพที่ 1 เราสร้าง File System ชนิด ext4 และ mount "/" ไดเรกทอรี่ บน LV "os-lv1" และสร้าง File System แบบ ext4 และ mount "/" ไดเรกทอรี่ บน LV "data-lv2" นอกจากนั้น ขนาดของ VG ยังใช้ไม่ไหมด ดังนั้นจึงมี Free Space เหลืออยู่ให้ ผู้ใช้สามารถขยายขนาดของทั้งสอง LV ที่มีอยู่หรือ สร้าง LV เพิ่มได้
 
-## 2. ลักษณะของ Default LVM ของ Ubuntu
+## 2. การติดตั้ง Ubuntu บน Disk Images แบบใช้และไม่ใช้ LVM 
 
+### 2.1. Disk Setup แบบใช้ LVM (Default)
+ 
 <img width="350" alt="Screen Shot 2566-04-08 at 23 00 54" src="https://user-images.githubusercontent.com/3139846/230731086-9667d30e-e306-4fd2-a28a-072de25e05f1.png"><br>
 ภาพที่ 2 <br>
 <p>
-เมื่อผู้อ่านติดตั้ง Ubuntu 20.04 โดยใช้ Default Disk Partition Scheme ในขั้นตอนการติดตั้งดังภาพที่ 2 ซึ่งมีกากบาทในช่อง "[X] Set up this disk as an LVM group" ระบบ Ubuntu จะได้รับการติดตั้งพร้อมกับการสร้าง LVM ดังภาพที่ 3 หรือ ภาพที่ 4 ขึ้นอยู่กับรายละเอียดของการติดตั้ง 
+เมื่อผู้อ่านติดตั้ง Ubuntu 20.04 โดยใช้ Default Disk Partition Scheme ในขั้นตอนการติดตั้งดังภาพที่ 2 ซึ่งมีเครื่องหมายกากบาท "X" ในช่อง "[X] Set up this disk as an LVM group" ระบบ Ubuntu จะได้รับการติดตั้งพร้อมกับการสร้าง LVM ดังภาพที่ 3 หรือ ภาพที่ 4 ขึ้นอยู่กับรายละเอียดของการติดตั้ง 
 
 <img width="500" alt="Screen Shot 2566-04-08 at 22 01 54" src="https://user-images.githubusercontent.com/3139846/230728324-e1d73b1f-e328-4d16-85a7-3a6dab0a2064.png"><br>
 ภาพที่ 3 <br>
@@ -36,13 +38,16 @@ LVM ช่วยให้การบริหารจัดการหน่�
 <p>
 ในกรณีที่ผู้อ่านติดตั้ง Ubuntu และเลือกใช้ Legacy BIOS ที่มี Grub Boot loader สำหรับจัดการ Boot OS ทุกอันที่ได้รับการติดตั้งใน Disk ระบบ Ubuntu จะสร้าง Disk Partition และติดตั้ง File System สำหรับแต่ละ Partition ดังภาพที่ 4 ซึ่งจะเหมือนกับในภาพที่ 3 ทุกอย่าง ยกเว้น Partition /dev/sda1 ที่ Ubuntu จะติดตั้งโปรแกรม Grub และ Bios ลงไปใน Partition นั้นแทนที่จะสร้าง File System
 
-ในบทความนี้ เราจะศึกษาระบบ LVM ที่ Ubuntu ใช้จัดการพื้นที่ใน "/" (Root) File System บน /dev/sda3 และเราจะสมมุติว่า ระบบ Ubuntu ที่ติดตั้งเป็นแบบภาพที่ 4
+### 2.2. Disk Setup แบบไม่ใช้ LVM
 
 ## 3. การเพิ่มขนาด Logical Volume ของ Root Directory Partition ของ Ubuntu
 
+ในบทความนี้ เราจะศึกษา ระบบ Ubuntu ที่ถูกติดตั้งแบบ Default LVM แบบใช้ Legacy BIOS และ Grub ในภาพที่ 4 
 
+ในตอนนี้ เราจะขยายขนาดของ LVM ใน "/" (Root) File System จากที่ใช้พื้นที่เพียง 8.25GB ให้ใช้งานพื้นที่ทั้งหมดของ /dev/sda3 
 
 ## อ้างอิง
 
 [1] https://linuxconfig.org/linux-lvm-logical-volume-manager
+<p>
 [2] https://help.ubuntu.com/community/DiskSpace
