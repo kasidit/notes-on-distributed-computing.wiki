@@ -1,3 +1,5 @@
+# การใช้เปิดเครื่อง Dell R720 server (เก่า) ด้วย DRAC
+
 เมื่อ login แล้วทำดังนี้
 <pre>
 /admin1-> cd system1
