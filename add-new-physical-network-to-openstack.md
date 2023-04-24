@@ -2,7 +2,9 @@
 
 สมมุติว่าผู้อ่านมีระบบโอเพ่นแตกติดตั้งอยู่แล้ว และเดิมมี Physical Provider Network ชื่อ provider1 อยู่ และต้องการเพิ่ม Physical Network ใหม่ชื่อ provider2 เข้าสู่ระบบ ผู้อ่านต้องศึกษาคู่มือการเพิ่มที่ https://docs.openstack.org/ocata/networking-guide/deploy-ovs-provider.html ทำดังต่อไปนี้ 
 <p>
+
 ## บน controller:
+
 <p>
 เพิ่ม ml2_conf.ini ดังนี้
 <pre>
@@ -25,7 +27,9 @@ network_vlan_ranges = provider,provider2
 $ sudo service neutron-server restart
 </pre>
 <p>
+
 ## network และ compute:
+
 <p>
 กำหนดค่า configuration ให้ network interface จริงที่เชือมต่อกับ physical network ใหม่ สมมุติว่าคือ ens7 ให้เพิ่ม /etc/network/interfaces ไฟล์ดังนี้
 <pre>
@@ -68,7 +72,9 @@ $ sudo service neutron-l3-agent restart
 </pre>
 <p>
 สุดท้ายให้ตรวจสอบความถูกต้อง 
+
 ## บน controller: 
+
 ให้ ผู้อ่านสร้าง physical network สำหรับ Openstack
 <pre>
 $ source ./admin_openrc.sh
