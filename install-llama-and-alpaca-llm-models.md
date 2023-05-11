@@ -38,7 +38,7 @@ On host:
 $ git clone https://github.com/ggerganov/llama.cpp
 $ cd llama.cpp
 $
-$ $ ls
+$ ls
 CMakeLists.txt  SHA256SUMS               examples      ggml-opencl.c  llama.cpp  prompts
 LICENSE         build.zig                flake.lock    ggml-opencl.h  llama.h    requirements.txt
 Makefile        convert-lora-to-ggml.py  flake.nix     ggml.c         media      scripts
