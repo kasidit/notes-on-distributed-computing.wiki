@@ -102,23 +102,48 @@ ssh_pwauth: True
 <img width="1231" alt="Screen Shot 2566-05-11 at 13 22 02" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/7f7cae09-87f3-495e-bc30-886c5d2fe584">
 
 
+
+
+
+## 4. สำรวจระบบเครือข่ายหลังรันวีเอ็มอินสแตนซ์
+
+<img width="432" alt="Screen Shot 2566-05-11 at 13 24 51" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/4119f1f7-e4f1-4d1c-be76-12b2622f82e8">
+
+## 4. การเข้าใช้งานวีเอ็มอินสแตนซ์ 
+
+### 4.1 เข้าผ่าน ssh client (recommended)
+
+<pre>
+On Client computer: 
+$ ssh ubuntu@172.16.152.240
+...
+</pre>
+
+### 4.2 เข้าผ่าน  VNC console ของเว็บบราวเซอร์
+
 <img width="982" alt="Screen Shot 2566-05-11 at 13 22 59" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/4baf073c-7114-41bf-82b2-76adcd0c7836">
 
 <img width="1224" alt="Screen Shot 2566-05-11 at 13 23 40" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/2ec14889-8207-47a4-930d-65b3ca853c83">
 
 <img width="1222" alt="Screen Shot 2566-05-11 at 13 24 15" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/4a0535c4-e54a-4690-b2be-b458c2c2c937">
 
-<img width="432" alt="Screen Shot 2566-05-11 at 13 24 51" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/4119f1f7-e4f1-4d1c-be76-12b2622f82e8">
 
-## 4. สำรวจระบบเครือข่ายหลังรันวีเอ็มอินสแตนซ์
+## 5. การปิดและเปิดเครื่องวีเอ็มอินสแตนซ์ 
 
+<img width="987" alt="Screen Shot 2566-05-11 at 13 35 28" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/9f0ecd83-61b3-4603-8f40-0fdec390f516">
 
+<img width="739" alt="Screen Shot 2566-05-11 at 13 36 19" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/dd9d2ba2-05b1-4ee0-96a1-a0fe5ba46e46">
 
-## 4. การเข้าใช้งานวีเอ็มอินสแตนซ์ 
+<img width="997" alt="Screen Shot 2566-05-11 at 13 37 00" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/2ebcf031-7813-42ee-85cf-19f6588a1641">
 
+<img width="1006" alt="Screen Shot 2566-05-11 at 13 37 44" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/3ff71aee-c572-4e28-972d-151c5610a007">
 
-## 5. การปิดเครื่องวีเอ็มอินสแตนซ์ 
+<img width="741" alt="Screen Shot 2566-05-11 at 13 38 08" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/d4bd8cd5-ceb5-495a-9070-5a6087e07bae">
 
+<img width="1011" alt="Screen Shot 2566-05-11 at 13 38 51" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/090c156f-d013-46f3-97bf-624f5c720b86">
 
 ## 6. การทำลายเครื่องวีเอ็มอินสแตนซ์
+
+<img width="1011" alt="Screen Shot 2566-05-11 at 13 39 25" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/794223c8-cf3c-4df1-abe1-704385b20dee">
+
 
