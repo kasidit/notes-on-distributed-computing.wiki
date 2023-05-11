@@ -2,7 +2,7 @@
 
 ในสมุดจดนี้ ผู้เขียนจะแสดงการใช้งานระบบโอเพ่นสแตก เพื่อสร้างวีเอ็มอินสแตนซ์ (vm instance) ซึ่งประกอบไปด้วยขั้นตอนต่อไปนี้
 
-## 1. ล็อกอินเข้าใช้งานระบบ และ
+## 1. ล็อกอินเข้าใช้งานระบบ 
 
 <img width="364" alt="Screen Shot 2566-05-11 at 11 26 40" src="https://github.com/kasidit/notes-on-distributed-computing/assets/3139846/09a2bbcb-12dd-4406-bddd-4e67dc77f5d1">
 
