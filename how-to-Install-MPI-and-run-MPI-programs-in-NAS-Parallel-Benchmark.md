@@ -197,8 +197,96 @@ mpiu0@vm2:~$ sudo reboot
 </pre>
 
 <pre>
-mpiu0@vm1:~$ sudo apt install mpich
-mpiu0@vm1:~$ ssh vm2 sudo apt install mpich
-mpiu0@vm1:~$ ssh vm3 sudo apt install mpich
-mpiu0@vm1:~$ ssh vm4 sudo apt install mpich
+mpiu0@vm1:~$ cd mpidev
+mpiu0@vm1:~/mpidev$ wget https://www.mpich.org/static/downloads/4.3.1/mpich-4.3.1.tar.gz
+tar xvf mpich-4.3.1.tar.gz
+mpiu0@vm1:~/mpidev/trial2$ cd mpich-4.3.1/
+mpiu0@vm1:~/mpidev/trial2/mpich-4.3.1$ ./configure --prefix=/home/mpiu0/mpidev/trial2/mpich-install 2>&1 | tee c.txt
+make 2>&1 | tee m.txt
+make install 2>&1 | tee mi.txt
 </pre>
+
+<pre>
+PATH=/home/<USERNAME>/mpich-install/bin:$PATH ; export PATH
+which mpicc
+which mpiexec
+</pre>
+
+<pre>
+cat machinefile2
+vm1:4
+vm2:4
+vm3:4
+vm4:4
+mpiu0@vm1:~/mpidev/mpich-4.3.1$ mpiexec -f machinefile2 -n 16 ./examples/cpi
+Process 0 of 16 is on vm1
+Process 1 of 16 is on vm1
+Process 2 of 16 is on vm1
+Process 3 of 16 is on vm1
+Process 8 of 16 is on vm3
+Process 4 of 16 is on vm2
+Process 9 of 16 is on vm3
+Process 5 of 16 is on vm2
+Process 12 of 16 is on vm4
+Process 10 of 16 is on vm3
+Process 6 of 16 is on vm2
+Process 11 of 16 is on vm3
+Process 7 of 16 is on vm2
+Process 13 of 16 is on vm4
+Process 14 of 16 is on vm4
+Process 15 of 16 is on vm4
+pi is approximately 3.1415926544231270, Error is 0.0000000008333338
+wall clock time = 0.012944
+</pre>
+
+<pre>
+sudo vi /etc/hosts
+mpiu0@vm1:~/mpidev/mpich-4.3.1$ cat  /etc/hosts
+127.0.0.1 localhost
+192.168.200.11 vm1
+192.168.200.12 vm2
+192.168.200.13 vm3
+192.168.200.14 vm4
+10.1.2.11 mpivm1
+10.1.2.12 mpivm2
+10.1.2.13 mpivm3
+10.1.2.14 mpivm4
+
+# The following lines are desirable for IPv6 capable hosts
+::1 ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+ff02::3 ip6-allhosts
+$ ssh mpivm1
+$ ssh mpivm2
+ssh mpivm3
+ssh mpivm4
+$
+</pre>
+
+<pre>
+mpiu0@vm1:~/mpidev/mpich-4.3.1$ mpiexec -f machinefile -n 16 ./examples/cpi
+Process 8 of 16 is on vm3
+Process 0 of 16 is on vm1
+Process 4 of 16 is on vm2
+Process 9 of 16 is on vm3
+Process 12 of 16 is on vm4
+Process 2 of 16 is on vm1
+Process 5 of 16 is on vm2
+Process 10 of 16 is on vm3
+Process 13 of 16 is on vm4
+Process 1 of 16 is on vm1
+Process 6 of 16 is on vm2
+Process 11 of 16 is on vm3
+Process 14 of 16 is on vm4
+Process 7 of 16 is on vm2
+Process 15 of 16 is on vm4
+Process 3 of 16 is on vm1
+pi is approximately 3.1415926544231270, Error is 0.0000000008333338
+wall clock time = 0.003236
+mpiu0@vm1:~/mpidev/mpich-4.3.1$
+</pre>
+
+
